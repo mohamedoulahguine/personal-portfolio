@@ -15,14 +15,14 @@ export const SITE_TWITTER_SITE = "@mohamedoulahguine";
 export const SITE_TWITTER_CREATOR = "@mohamedoulahguine";
 
 // Page-specific Open Graph images
-const OG_IMAGES_PATH = "/open-graph-image";
+const OG_IMAGES_PATH = "/og-image";
 export const OG_IMAGES = {
-  home: `${OG_IMAGES_PATH}/homepage.png`,
-  about: `${OG_IMAGES_PATH}/about page.png`,
-  skills: `${OG_IMAGES_PATH}/skills Page.png`,
-  projects: `${OG_IMAGES_PATH}/projects Page.png`,
-  blog: `${OG_IMAGES_PATH}/blog Page.png`,
-  contact: `${OG_IMAGES_PATH}/contact Page.png`,
+  home: `${OG_IMAGES_PATH}/home-page.png`,
+  about: `${OG_IMAGES_PATH}/about-page.png`,
+  skills: `${OG_IMAGES_PATH}/skills-page.png`,
+  projects: `${OG_IMAGES_PATH}/projects-page.png`,
+  blog: `${OG_IMAGES_PATH}/blog-page.png`,
+  contact: `${OG_IMAGES_PATH}/contact-page.png`,
 } as const;
 
 // Default Open Graph image metadata

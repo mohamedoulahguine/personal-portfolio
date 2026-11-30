@@ -1,4 +1,5 @@
 import type { IconType } from "react-icons";
+import { OG_IMAGES } from "@/lib";
 import {
   SiAstro,
   SiCss,
@@ -478,7 +479,7 @@ export const SKILLS_META_DATA = {
   title: "Skills",
   description:
     "Here you'll find the technologies I work with regularly. I've left out the ones I rarely use and the ones I'm still learning.",
-  image: "/open-graph-image/skills Page.png",
+  image: OG_IMAGES.skills,
 };
 // ---- page data ----
 export const SKILLS_PAGE_DATA = {
