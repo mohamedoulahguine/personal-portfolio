@@ -19,6 +19,18 @@ import {
 const PERSON_ID = `${SITE_URL}/#person`;
 const WEBSITE_ID = `${SITE_URL}/#website`;
 
+// --- SEO-only identity profiles for Person.sameAs ---
+const PERSON_SAME_AS_PROFILES = [
+  "https://youtube.com/@mohamedoulahguine",
+  "https://codepen.io/mohamedoulahguine",
+  "https://www.instagram.com/mohamedoulahguine/",
+  "https://stackoverflow.com/users/31608766/mohamedoulahguine",
+  "https://www.upwork.com/freelancers/~0129209dafb072bea8",
+  "https://www.facebook.com/mohamedoulahguine/",
+  "https://dribbble.com/mohamedoulahguine",
+  "https://leetcode.com/u/mohamedoulahguine_/",
+] as const;
+
 // ---- helpers ----
 function toAbsoluteUrl(pathOrUrl: string): string {
   if (pathOrUrl.startsWith("http")) {
@@ -30,6 +42,15 @@ function toAbsoluteUrl(pathOrUrl: string): string {
 
 function routeUrl(routeId: RouteId): string {
   return toAbsoluteUrl(ROUTES[routeId].href);
+}
+
+function getPersonSameAs(): string[] {
+  return [
+    ...new Set([
+      ...SOCIAL_LINKS.filter((link) => link.external).map((link) => link.href),
+      ...PERSON_SAME_AS_PROFILES,
+    ]),
+  ];
 }
 
 // ---- person (site owner) ----
@@ -86,9 +107,7 @@ export function getSiteOwnerJsonLd() {
     location: profileInfo.location,
     techStack: profileInfo.techStack,
     nationality: profileInfo.origin,
-    sameAs: SOCIAL_LINKS.filter((link) => link.external).map(
-      (link) => link.href,
-    ),
+    sameAs: getPersonSameAs(),
     image: owner.avatar.src,
   });
 }
