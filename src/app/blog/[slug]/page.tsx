@@ -2,7 +2,7 @@ import { notFound } from "next/navigation";
 import { ArticleHeader, ArticleLayout } from "@/components";
 import { blogComponents } from "@/content/blogs";
 import { getAuthor, ROUTES } from "@/data";
-import { getBlogPost, getBlogPosts } from "@/server/blog.server";
+import { getBlogPost, getBlogPosts } from "@/content/blogs/blog.server";
 import {
   createPageMetadata,
   getBlogPostingJsonLd,

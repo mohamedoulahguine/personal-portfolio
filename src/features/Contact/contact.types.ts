@@ -32,7 +32,6 @@ export interface ContactFieldProps {
 export interface VisibleFieldErrorContext {
   isTouched: boolean;
   isSubmitted: boolean;
-  firstSubmitErrorField: ContactFieldName | null;
 }
 
 export interface FieldStateInput {

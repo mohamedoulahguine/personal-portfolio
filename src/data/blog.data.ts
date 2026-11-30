@@ -1,5 +1,5 @@
 import { OG_IMAGES } from "@/lib";
-import { getBlogPosts } from "@/server/blog.server";
+import { getBlogPosts } from "@/content/blogs/blog.server";
 import type { AuthorId } from "./authors.data";
 
 // ---- interfaces ----

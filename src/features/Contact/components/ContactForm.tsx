@@ -74,7 +74,6 @@ export default function ContactForm() {
     touchedFields,
     isSubmitting,
     isSubmitted,
-    firstSubmitErrorField,
     submit,
     clear,
   } = useContactForm();
@@ -87,15 +86,10 @@ export default function ContactForm() {
     setIsClearSpinning(true);
   };
 
-  const fullNameError = getVisibleFieldError(
-    "fullName",
-    errors.fullName?.message,
-    {
-      isTouched: !!touchedFields.fullName,
-      isSubmitted,
-      firstSubmitErrorField,
-    },
-  );
+  const fullNameError = getVisibleFieldError(errors.fullName?.message, {
+    isTouched: !!touchedFields.fullName,
+    isSubmitted,
+  });
   const fullNameState = getContactFieldState(
     "fullName",
     values.fullName,
@@ -103,10 +97,9 @@ export default function ContactForm() {
     !!touchedFields.fullName,
   );
 
-  const emailError = getVisibleFieldError("email", errors.email?.message, {
+  const emailError = getVisibleFieldError(errors.email?.message, {
     isTouched: !!touchedFields.email,
     isSubmitted,
-    firstSubmitErrorField,
   });
 
   const emailState = getContactFieldState(
@@ -116,15 +109,10 @@ export default function ContactForm() {
     !!touchedFields.email,
   );
 
-  const messageError = getVisibleFieldError(
-    "message",
-    errors.message?.message,
-    {
-      isTouched: !!touchedFields.message,
-      isSubmitted,
-      firstSubmitErrorField,
-    },
-  );
+  const messageError = getVisibleFieldError(errors.message?.message, {
+    isTouched: !!touchedFields.message,
+    isSubmitted,
+  });
   const messageState = getContactFieldState(
     "message",
     values.message,
@@ -265,7 +253,7 @@ export default function ContactForm() {
               <ContactFieldLabel>Message</ContactFieldLabel>
               <TextArea
                 className={styles.contact__textarea}
-                placeholder="What are you working on, and how can I help?"
+                placeholder="Thanks for taking the time to explore my work. I'd be glad to hear from you."
               />
               <FieldError className={styles["contact__field-error"]}>
                 {formatErrorMessage(messageError)}

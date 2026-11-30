@@ -16,7 +16,7 @@ import {
   SITE_DEFAULT_DESCRIPTION,
   SITE_URL,
 } from "@/lib";
-import { getBlogPosts } from "@/server/blog.server";
+import { getBlogPosts } from "@/content/blogs/blog.server";
 
 export const dynamic = "force-static";
 

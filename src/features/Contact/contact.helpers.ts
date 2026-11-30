@@ -13,27 +13,18 @@ export function getFieldState({
   isTouched,
   value,
 }: FieldStateInput): ContactFieldState {
-  if (error && isTouched) return "invalid";
+  if (error) return "invalid";
   if (isValid && isTouched) return "valid-blurred";
   if (isValid && value) return "valid";
   return "idle";
 }
 
 export function getVisibleFieldError(
-  field: ContactFieldName,
   message: string | undefined,
-  { isTouched, isSubmitted, firstSubmitErrorField }: VisibleFieldErrorContext,
+  { isTouched, isSubmitted }: VisibleFieldErrorContext,
 ): string {
   if (!message) return "";
-
-  if (isSubmitted) {
-    return firstSubmitErrorField === field ? message : "";
-  }
-
-  if (isTouched) {
-    return message;
-  }
-
+  if (isSubmitted || isTouched) return message;
   return "";
 }
 

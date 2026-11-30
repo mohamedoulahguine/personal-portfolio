@@ -1,6 +1,7 @@
+import type { MetadataRoute } from "next";
 import { isNetlifyPreview, SITE_URL } from "./site";
 
-export function getRobots() {
+export function getRobots(): MetadataRoute.Robots {
   if (isNetlifyPreview) {
     return {
       rules: {

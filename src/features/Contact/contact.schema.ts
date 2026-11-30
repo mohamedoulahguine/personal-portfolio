@@ -1,7 +1,7 @@
 import { z } from "zod";
 
 export const MESSAGE_MIN_LENGTH = 150;
-export const NAME_MIN_LENGTH = 2;
+export const NAME_MIN_LENGTH = 3;
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const EMAIL_TYPING_ERROR_PATTERN = /@@|\.@|@\./;
@@ -42,10 +42,11 @@ export const contactSchema = z.object({
     .min(1, "Please enter a message.")
     .min(
       MESSAGE_MIN_LENGTH,
-      `Message must be at least <strong>${MESSAGE_MIN_LENGTH}</strong> characters.`,
+      `Could you add a little more? At least <strong>${MESSAGE_MIN_LENGTH}</strong> characters.`,
     ),
 });
 
+// --- types ---
 export type ContactFormData = z.infer<typeof contactSchema>;
 
 const fieldSchemas = {

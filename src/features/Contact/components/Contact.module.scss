@@ -13,7 +13,6 @@ $label-size: $font-size-12;
 }
 
 // ---- text control (input / textarea) ----
-// Borderless: the field cell owns the border, background and focus ring.
 @mixin field-text {
   width: 100%;
   padding: 0;
@@ -47,7 +46,7 @@ $label-size: $font-size-12;
     cursor: not-allowed;
   }
 
-  // keep browser autofill on the cell background in both themes
+  // ---- keep browser autofill on the cell background in both themes ----
   &:-webkit-autofill,
   &:-webkit-autofill:hover,
   &:-webkit-autofill:focus {
@@ -93,6 +92,7 @@ $label-size: $font-size-12;
     padding: var(--field-pad-y) var(--field-pad-x);
     background-color: var(--field-bg);
     box-shadow: inset 0 0 0 1px var(--field-ring);
+    cursor: text;
     transition:
       background-color $duration-base $ease-default,
       box-shadow $duration-base $ease-default;
@@ -159,7 +159,7 @@ $label-size: $font-size-12;
     color: var(--text-tertiary);
     transition: color $duration-base $ease-default;
 
-    // signature square marker, turns yellow on focus
+    // ---- square marker ----
     &::before {
       content: "";
       flex-shrink: 0;
@@ -167,6 +167,13 @@ $label-size: $font-size-12;
       aspect-ratio: 1;
       background-color: var(--field-marker);
       transition: background-color $duration-base $ease-default;
+    }
+
+    // ---- stretch the native <label> hit area over the whole field cell ----
+    &::after {
+      content: "";
+      position: absolute;
+      inset: 0;
     }
   }
 
@@ -209,6 +216,8 @@ $label-size: $font-size-12;
   }
 
   &__field-error {
+    position: relative;
+    z-index: 1;
     display: block;
     margin: 0;
     font-size: rem(13);
@@ -225,6 +234,8 @@ $label-size: $font-size-12;
   &__input,
   &__textarea {
     @include field-text;
+    position: relative;
+    z-index: 1;
   }
 
   &__textarea {

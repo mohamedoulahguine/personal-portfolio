@@ -1,7 +1,7 @@
 "use client";
 
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useMemo, useRef } from "react";
+import { useRef } from "react";
 import { useForm } from "react-hook-form";
 import { addToast } from "@/utils";
 import { CONTACT_FORM_DATA } from "@/data";
@@ -39,12 +39,6 @@ export function useContactForm() {
   } = form;
 
   const values = watch();
-
-  const firstSubmitErrorField = useMemo((): ContactFieldName | null => {
-    if (!isSubmitted) return null;
-
-    return REQUIRED_FIELDS.find((field) => errors[field]) ?? null;
-  }, [isSubmitted, errors]);
 
   const submit = handleSubmit(
     async (data) => {
@@ -123,7 +117,6 @@ export function useContactForm() {
     touchedFields,
     isSubmitting,
     isSubmitted,
-    firstSubmitErrorField,
     submit,
     clear,
   };

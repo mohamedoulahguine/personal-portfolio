@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 import { ROUTES, type RouteId } from "@/data";
-import { getBlogPosts } from "@/server/blog.server";
+import { getBlogPosts } from "@/content/blogs/blog.server";
 import { isNetlifyPreview, SITE_URL } from "./site";
 
 type SitemapEntry = MetadataRoute.Sitemap[number];
