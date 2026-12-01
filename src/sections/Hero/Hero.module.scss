@@ -7,7 +7,7 @@
   // ---- content container ----
   &__container {
     @include container;
-    padding-bottom: clamp($space-8, 1vw, $space-12);
+    padding-bottom: $space-12;
   }
 
   // ---- map banner wrapper ----

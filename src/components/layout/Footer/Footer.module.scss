@@ -8,7 +8,7 @@
     border: 0;
     margin-top: clamp(rem(32), 5vw, rem(64));
     position: relative;
-    padding-bottom: clamp($space-12, 2vw, $space-16);
+    padding-bottom: clamp($space-4, 1vw, $space-16);
   }
 
   &__content {

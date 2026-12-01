@@ -8,7 +8,6 @@ html {
   font-size: $base-font-size;
   font-weight: $fw-medium;
   scrollbar-gutter: stable;
-  scroll-behavior: smooth;
   scrollbar-width: thin;
   scrollbar-color: var(--primary) transparent;
 
@@ -27,9 +26,12 @@ body {
   min-height: 100svh;
   display: grid;
   grid-template-rows: auto 1fr auto;
-  padding-inline: clamp($space-8, 2vw, $space-12);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+:is(header, #main-content) {
+  padding-inline: clamp($space-8, 2vw, $space-12);
 }
 
 // ---- html and body ----

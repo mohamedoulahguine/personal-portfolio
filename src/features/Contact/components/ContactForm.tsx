@@ -203,7 +203,7 @@ export default function ContactForm() {
               <ContactFieldLabel>Email</ContactFieldLabel>
               <Input
                 className={styles.contact__input}
-                placeholder="mohamedoulahguine@gmail.com"
+                placeholder="hello@mohamedoulahguine.com"
               />
               <FieldError className={styles["contact__field-error"]}>
                 {formatErrorMessage(emailError)}

@@ -58,7 +58,7 @@ export default function RootLayout({
       <body>
         <IndieAuthLinks />
         <ThemeProvider>
-          <IntroAnimation />
+          {/* <IntroAnimation /> */}
           <PageTransition>
             <SkipLink />
             <Header />

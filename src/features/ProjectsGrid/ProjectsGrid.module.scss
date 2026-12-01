@@ -16,6 +16,7 @@
     @include flex-column;
     min-width: 0;
     background-color: var(--background);
+    overflow: hidden;
 
     &-meta {
       @include flex-between;
@@ -67,12 +68,6 @@
       margin: 0;
       padding: clamp($space-12, 2vw, $space-18);
       padding-bottom: 0;
-      background-color: transparent;
-      background-image: radial-gradient(
-        ellipse 100% 100% at 52% 18%,
-        color-mix(in oklab, var(--project-color) 50%, transparent),
-        transparent 62%
-      );
     }
 
     &-stage {
@@ -80,8 +75,10 @@
       width: 100%;
       aspect-ratio: 16 / 10;
       overflow: hidden;
-      border: 1px solid var(--border);
+      border: 1px solid var(--border-strong);
       background-color: var(--image-background);
+      box-shadow: 0 10px 50px 0px
+        color-mix(in oklab, var(--project-color) 20%, transparent);
     }
 
     &-video {
@@ -105,16 +102,17 @@
 
     &-title {
       font-family: $font-primary;
-      font-size: clamp($font-size-20, 2.4vw, $font-size-24);
+      font-size: $font-size-24;
       font-weight: $fw-bold;
       color: var(--text-primary);
       text-transform: capitalize;
     }
 
     &-description {
-      font-family: $font-primary;
-      font-size: clamp($font-size-14, 1.8vw, $font-size-16);
-      font-weight: $fw-regular;
+      font-family: $font-secondary;
+      font-size: $font-size-16;
+      font-weight: $fw-medium;
+      letter-spacing: 0.06em;
       line-height: 1.6;
       color: var(--text-secondary);
       display: -webkit-box;
@@ -133,7 +131,7 @@
     &-tag {
       padding: $space-4 $space-12;
       font-family: $font-secondary;
-      font-size: clamp($font-size-12, 1.6vw, $font-size-14);
+      font-size: $font-size-14;
       font-weight: $fw-semibold;
       color: var(--text-secondary);
       background-color: var(--background-muted);
@@ -144,8 +142,7 @@
       @include flex-between;
       flex-wrap: wrap;
       gap: $space-8;
-      margin-top: auto;
-      padding-top: clamp($space-8, 1.5vw, $space-12);
+      margin-top: $space-24;
     }
 
     &-actions-secondary {

@@ -29,6 +29,7 @@ $label-size: $font-size-12;
 
   &::placeholder {
     font-weight: $fw-regular;
+    font-size: clamp($font-size-14, 1vw, $font-size-16);
     color: var(--text-subtle);
     opacity: 1;
     transition: color $duration-base $ease-default;
