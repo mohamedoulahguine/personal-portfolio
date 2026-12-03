@@ -33,10 +33,10 @@ const MotionPopover = motion.create(Popover);
 
 // ---- constants ----
 const EASE_OUT_EXPO = [0.16, 1, 0.3, 1] as const;
-const ITEM_STAGGER = 0.06;
-const ITEM_STAGGER_START = 0.06;
-const ITEM_DURATION = 0.22;
-const POPOVER_DURATION = 0.22;
+const ITEM_STAGGER = 0.035;
+const ITEM_STAGGER_START = 0.02;
+const ITEM_DURATION = 0.16;
+const POPOVER_DURATION = 0.16;
 
 const getRevealDuration = (itemCount: number) =>
   ITEM_STAGGER_START +
@@ -54,7 +54,10 @@ const POPOVER_VARIANTS: Variants = {
     transition: {
       duration: POPOVER_DURATION,
       ease: EASE_OUT_EXPO,
-      height: { duration: getRevealDuration(itemCount), ease: "linear" },
+      height: {
+        duration: getRevealDuration(itemCount),
+        ease: EASE_OUT_EXPO,
+      },
       delayChildren: stagger(ITEM_STAGGER, { startDelay: ITEM_STAGGER_START }),
     },
   }),
@@ -65,12 +68,12 @@ const POPOVER_EXIT = {
   opacity: 0,
   y: -4,
   scale: 0.98,
-  transition: { duration: 0.12, ease: "easeIn" },
+  transition: { duration: 0.1, ease: "easeIn" },
 } as const;
 
 // ---- motion variants for menu items ----
 const ITEM_VARIANTS: Variants = {
-  hidden: { opacity: 0, y: -15 },
+  hidden: { opacity: 0, y: -10 },
   visible: {
     opacity: 1,
     y: 0,
@@ -83,7 +86,7 @@ const TRIGGER_ICON_MOTION = {
   initial: { opacity: 0, rotate: -90, scale: 0.3 },
   animate: { opacity: 1, rotate: 0, scale: 1 },
   exit: { opacity: 0, rotate: 90, scale: 0.3 },
-  transition: { duration: 0.3, ease: EASE_OUT_EXPO },
+  transition: { duration: 0.2, ease: EASE_OUT_EXPO },
 } as const;
 
 // ---- component: swaps to a close icon while the menu is open ----

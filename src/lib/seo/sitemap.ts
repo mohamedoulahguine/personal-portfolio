@@ -40,7 +40,7 @@ export function getSitemap(): MetadataRoute.Sitemap {
     url: `${SITE_URL}${ROUTES.blog.href}/${post.slug}`,
     lastModified: new Date(post.updated ?? post.dateTime),
     changeFrequency: "yearly",
-    priority: 0.6,
+    priority: 0.9,
   }));
 
   const latestPost = blogEntries[0];

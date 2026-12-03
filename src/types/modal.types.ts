@@ -15,7 +15,12 @@ export interface ModalProps {
   description?: ReactNode;
   showHeader?: boolean;
   "aria-label"?: string;
+  "aria-labelledby"?: string;
   className?: string;
+  overlayClassName?: string;
+  headerClassName?: string;
+  bodyClassName?: string;
+  closeButtonClassName?: string;
   isDismissable?: boolean;
   layoutId?: string;
 }

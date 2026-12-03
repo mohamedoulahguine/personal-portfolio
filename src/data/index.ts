@@ -41,7 +41,17 @@ export {
   SKILLS_SECTION_DATA,
   SKILLS_META_DATA,
   SKILLS_PAGE_DATA,
+  SKILL_CATEGORY_LABELS,
+  SKILL_USAGE_LABELS,
+  SKILL_FILTER_OPTIONS,
+  filterSkillsByCategory,
+  formatSkillCount,
+  getSkillFilterCounts,
+  isSkillCategory,
   type Skill,
+  type SkillCategory,
+  type SkillFilterOption,
+  type SkillUsage,
 } from "./skills.data";
 
 // ----- projects data & types -----

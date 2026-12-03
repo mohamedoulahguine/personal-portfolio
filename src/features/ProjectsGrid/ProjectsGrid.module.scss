@@ -18,56 +18,11 @@
     background-color: var(--background);
     overflow: hidden;
 
-    &-meta {
-      @include flex-between;
-      border-bottom: 0;
-      padding: clamp($space-12, 2vw, $space-16) clamp($space-14, 2vw, $space-20);
-    }
-
-    &-meta-kind {
-      display: inline-flex;
-      align-items: center;
-      gap: $space-8;
-      min-width: 0;
-      margin: 0;
-      font-family: $font-primary;
-      font-size: $font-size-12;
-      font-weight: $fw-semibold;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: var(--text-tertiary);
-    }
-
-    &-meta-number {
-      color: var(--project-color, var(--text-primary));
-      font-variant-numeric: tabular-nums;
-    }
-
-    &-meta-sep {
-      color: var(--text-subtle);
-    }
-
-    &-meta-category {
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-    }
-
-    &-meta-year {
-      flex-shrink: 0;
-      font-family: $font-primary;
-      font-size: $font-size-12;
-      font-weight: $fw-semibold;
-      letter-spacing: 0.06em;
-      color: var(--text-muted);
-      font-variant-numeric: tabular-nums;
-    }
-
     // ---- preview ----
     &-preview {
       margin: 0;
-      padding: clamp($space-12, 2vw, $space-18);
-      padding-bottom: 0;
+      padding: clamp($space-12, 2vw, $space-16);
+      background-color: var(--background-muted);
     }
 
     &-stage {
@@ -76,9 +31,7 @@
       aspect-ratio: 16 / 10;
       overflow: hidden;
       border: 1px solid var(--border-strong);
-      background-color: var(--image-background);
-      box-shadow: 0 10px 50px 0px
-        color-mix(in oklab, var(--project-color) 20%, transparent);
+      background-color: var(--image-background, var(--background-muted));
     }
 
     &-video {
@@ -96,24 +49,75 @@
     &-body {
       @include flex-column;
       flex: 1;
-      row-gap: clamp($space-10, 1.5vw, $space-12);
-      padding: clamp($space-12, 2vw, $space-18);
+      gap: clamp($space-10, 1.5vw, $space-12);
+      padding: clamp($space-12, 2vw, $space-16);
+      @include hairline-border-top;
+    }
+
+    &-meta {
+      @include flex-between;
+      gap: $space-12;
+      align-items: center;
+      padding-inline: 0 !important;
+
+      &-kind {
+        display: inline-flex;
+        align-items: center;
+        gap: $space-10;
+      }
+
+      &-number {
+        @include flex-center;
+        flex-shrink: 0;
+        @include square(rem(25));
+        font-family: $font-primary;
+        font-size: $font-size-12;
+        font-weight: $fw-bold;
+        font-variant-numeric: tabular-nums;
+        letter-spacing: 0.02em;
+        color: var(--primary-on);
+        background-color: var(--project-color, var(--primary));
+      }
+
+      &-category {
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        font-family: $font-primary;
+        font-size: $font-size-12;
+        font-weight: $fw-semibold;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--text-muted);
+      }
+
+      &-year {
+        flex-shrink: 0;
+        font-family: $font-primary;
+        font-size: $font-size-12;
+        font-weight: $fw-semibold;
+        letter-spacing: 0.06em;
+        color: var(--text-muted);
+        font-variant-numeric: tabular-nums;
+      }
     }
 
     &-title {
+      margin: 0;
       font-family: $font-primary;
-      font-size: $font-size-24;
+      font-size: clamp($font-size-20, 2.4vw, $font-size-24);
       font-weight: $fw-bold;
       color: var(--text-primary);
       text-transform: capitalize;
     }
 
     &-description {
-      font-family: $font-secondary;
+      margin: 0;
+      font-family: $font-primary;
       font-size: $font-size-16;
-      font-weight: $fw-medium;
-      letter-spacing: 0.02em;
-      line-height: 1.6;
+      font-weight: $fw-regular;
+      letter-spacing: 0.01em;
+      line-height: 1.55;
       color: var(--text-secondary);
       display: -webkit-box;
       -webkit-line-clamp: 2;
@@ -126,29 +130,60 @@
       display: flex;
       flex-wrap: wrap;
       gap: $space-4;
+      margin: 0;
+      padding: 0;
+      list-style: none;
     }
 
     &-tag {
-      padding: $space-4 $space-12;
-      font-family: $font-secondary;
-      font-size: $font-size-14;
-      font-weight: $fw-semibold;
-      color: var(--text-secondary);
+      padding: $space-4 $space-10;
+      border: 1px solid var(--border-strong);
       background-color: var(--background-muted);
+      font-family: $font-primary;
+      font-size: $font-size-12;
+      font-weight: $fw-semibold;
+      color: var(--text-primary);
       text-transform: capitalize;
     }
 
+    // ---- actions ----
     &-actions {
-      @include flex-between;
-      flex-wrap: wrap;
-      gap: $space-8;
-      margin-top: $space-24;
+      display: grid;
+      grid-template-columns: minmax(0, 1.6fr) repeat(2, minmax(0, 1fr));
+      margin-top: auto;
+      @include hairline-border-top;
+
+      &:not(:has([data-variant="live"])) {
+        grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+      }
+
+      &:not(:has([data-variant="code"])) {
+        grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+      }
+
+      &:not(:has([data-variant="live"])):not(:has([data-variant="code"])) {
+        grid-template-columns: minmax(0, 1fr);
+      }
     }
 
-    &-actions-secondary {
-      display: flex;
-      flex-wrap: wrap;
-      gap: $space-8;
+    &-action {
+      &:not(:first-child) {
+        background-color: var(--surface-muted);
+      }
+
+      &[data-variant="explore"] {
+        background-color: var(--project-color, var(--primary));
+        color: var(--primary-on);
+
+        @include button-hover {
+          color: var(--primary-on);
+        }
+      }
+
+      &[data-variant="live"],
+      &[data-variant="code"] {
+        color: var(--text-secondary);
+      }
     }
   }
 }

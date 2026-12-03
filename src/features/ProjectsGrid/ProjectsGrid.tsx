@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import { GoArrowUpRight } from "react-icons/go";
 import { Link } from "@/components";
 import { ClassNameProps } from "@/types";
@@ -38,34 +39,50 @@ function ProjectCard({
   const demoAction = actions.find((action) => action.id === "demo");
   const githubAction = actions.find((action) => action.id === "github");
 
+  // ---- card actions ----
+  const cardActions = [
+    {
+      key: "explore",
+      href: project.details,
+      label: "Explore",
+      ariaLabel: `View more details for ${project.title}`,
+      icon: <GoArrowUpRight aria-hidden="true" />,
+      isDisabled: false,
+      target: undefined as "_blank" | undefined,
+      rel: undefined as string | undefined,
+    },
+    demoAction
+      ? {
+          key: "live",
+          href: demoAction.href,
+          label: "Live",
+          ariaLabel: demoAction.label,
+          icon: <demoAction.icon aria-hidden="true" />,
+          isDisabled: demoAction.href === "/",
+          target: demoAction.external ? ("_blank" as const) : undefined,
+          rel: demoAction.external ? "noopener noreferrer" : undefined,
+        }
+      : null,
+    githubAction
+      ? {
+          key: "code",
+          href: githubAction.href,
+          label: "Code",
+          ariaLabel: githubAction.label,
+          icon: <githubAction.icon aria-hidden="true" />,
+          isDisabled: false,
+          target: "_blank" as const,
+          rel: "noopener noreferrer",
+        }
+      : null,
+  ].filter((action) => action != null);
+
   return (
     <li
       className={[styles.projects__card, className].filter(Boolean).join(" ")}
-      style={{ "--project-color": project.color } as React.CSSProperties}
+      style={{ "--project-color": project.color } as CSSProperties}
     >
-      <header className={styles["projects__card-meta"]}>
-        <p className={styles["projects__card-meta-kind"]}>
-          <span className={styles["projects__card-meta-number"]}>
-            {projectNumber}
-          </span>
-          <span
-            className={styles["projects__card-meta-sep"]}
-            aria-hidden="true"
-          >
-            /
-          </span>
-          <span className={styles["projects__card-meta-category"]}>
-            {project.category}
-          </span>
-        </p>
-        <time
-          className={styles["projects__card-meta-year"]}
-          dateTime={project.year}
-        >
-          {project.year}
-        </time>
-      </header>
-
+      {/* preview */}
       <figure className={styles["projects__card-preview"]}>
         <div className={styles["projects__card-stage"]}>
           {project.video ? (
@@ -84,69 +101,72 @@ function ProjectCard({
         </div>
       </figure>
 
+      {/* body */}
       <div className={styles["projects__card-body"]}>
+        {/* header  */}
+        <header className={styles["projects__card-meta"]}>
+          <p className={styles["projects__card-meta-kind"]}>
+            <span className={styles["projects__card-meta-number"]}>
+              {projectNumber}
+            </span>
+            <span className={styles["projects__card-meta-category"]}>
+              {project.category}
+            </span>
+          </p>
+          <time
+            className={styles["projects__card-meta-year"]}
+            dateTime={project.year}
+          >
+            {project.year}
+          </time>
+        </header>
+
+        {/* content */}
         <h3 className={styles["projects__card-title"]}>{project.title}</h3>
         <p className={styles["projects__card-description"]}>
           {project.description}
         </p>
 
+        {/* tags */}
         <ul
           className={styles["projects__card-tags"]}
           aria-label="Technologies used"
         >
-          {project.tagIds.slice(0, 3).map((tag) => (
+          {project.tagIds.slice(0, 4).map((tag) => (
             <li key={tag} className={styles["projects__card-tag"]}>
               {tag}
             </li>
           ))}
-          {project.tagIds.length > 3 ? (
+          {project.tagIds.length > 4 ? (
             <li
               className={styles["projects__card-tag"]}
-              aria-label={`${project.tagIds.length - 3} more technologies`}
+              aria-label={`${project.tagIds.length - 4} more technologies`}
             >
-              +{project.tagIds.length - 3} others
+              +{project.tagIds.length - 4}
             </li>
           ) : null}
         </ul>
+      </div>
 
-        <div className={styles["projects__card-actions"]}>
+      {/* actions btns footer */}
+      <div className={styles["projects__card-actions"]}>
+        {cardActions.map((action) => (
           <Link
-            href={project.details}
-            size="sm"
-            variant="primary"
-            label="Explore Project"
-            icon={<GoArrowUpRight aria-hidden="true" />}
+            key={action.key}
+            href={action.href}
+            variant="plain"
+            fullWidth
+            className={styles["projects__card-action"]}
+            data-variant={action.key}
+            label={action.label}
+            icon={action.icon}
             iconPosition="right"
-            aria-label={`View more details for ${project.title}`}
+            isDisabled={action.isDisabled}
+            target={action.target}
+            rel={action.rel}
+            aria-label={action.ariaLabel}
           />
-
-          <div className={styles["projects__card-actions-secondary"]}>
-            {demoAction ? (
-              <Link
-                href={demoAction.href}
-                size="sm"
-                variant="secondary"
-                icon={<demoAction.icon aria-hidden="true" />}
-                isDisabled={demoAction.href === "/"}
-                target={demoAction.external ? "_blank" : undefined}
-                rel={demoAction.external ? "noopener noreferrer" : undefined}
-                aria-label={demoAction.label}
-              />
-            ) : null}
-
-            {githubAction ? (
-              <Link
-                href={githubAction.href}
-                size="sm"
-                variant="secondary"
-                icon={<githubAction.icon aria-hidden="true" />}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={githubAction.label}
-              />
-            ) : null}
-          </div>
-        </div>
+        ))}
       </div>
     </li>
   );

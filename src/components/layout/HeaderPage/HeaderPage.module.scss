@@ -3,11 +3,11 @@
 // ---- header page ----
 .headerPage {
   @include flex-column;
-  align-items: center;
   @include container;
   width: 100%;
   gap: clamp($space-10, 2vw, $space-16);
   padding-block: clamp($space-40, 6vw, $space-64);
+  padding-inline: 0 !important;
   border: 0;
 
   // ---- title ----
@@ -16,7 +16,7 @@
     color: var(--text-primary);
     text-shadow: clamp(-1.5px, 1vw, -3px) clamp(-1.5px, 1vw, -3px) 0
       var(--background);
-    font-size: clamp(rem(40), 8vw, rem(60));
+    font-size: clamp(rem(45), 8vw, rem(60));
     font-weight: $fw-bold;
     position: relative;
     isolation: isolate;
@@ -27,7 +27,7 @@
       position: absolute;
       top: 0;
       left: 0;
-      @include square(clamp(20px, 3.5vw, 35px));
+      @include square(clamp(30px, 3.5vw, 40px));
       background-color: var(--primary);
       z-index: $z-below;
     }
@@ -35,12 +35,12 @@
 
   // ---- description ----
   &__description {
-    font-family: $font-secondary;
+    font-family: $font-primary;
     color: var(--text-secondary);
     font-size: clamp($font-size-14, 2.5vw, $font-size-20);
     font-weight: $fw-regular !important;
     max-width: 60ch;
     letter-spacing: 0.5px;
-    text-align: center;
+    line-height: 1.8;
   }
 }

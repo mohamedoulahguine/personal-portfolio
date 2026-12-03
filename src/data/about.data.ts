@@ -1,9 +1,47 @@
 import { experienceYears, OG_IMAGES } from "@/lib";
 
+export interface AboutFocusPoint {
+  id: string;
+  tag: string;
+  title: string;
+  description: string;
+}
+
 export const ABOUT_SECTION_DATA = {
   headingId: "about-heading",
-  title: "About me",
-  paragraph: `I'm a creative software developer with ${experienceYears}+ years of experience, mainly focused on frontend development. I enjoy solving problems and building thoughtful interfaces that make products easier and more enjoyable to use. I pay attention to the small details that can make a difference in how an interface feels and works.`,
+  headerSection: {
+    id: "about",
+    title: "About Me",
+  },
+  roleLabel: "Software developer",
+  experienceValue: `${experienceYears}+`,
+  experienceCaption: "years building for the web, mostly on the frontend.",
+  intro:
+    "I enjoy the balance between creativity and problem-solving in frontend development. From figuring out how things should work to getting the smallest details right, I find the process of bringing ideas to life genuinely rewarding",
+  focusLabel: "What I pay attention to",
+  focusPoints: [
+    {
+      id: "small-details",
+      tag: "01",
+      title: "Maintainable systems",
+      description:
+        "Building well-structured applications that are easier to understand, test, and extend.",
+    },
+    {
+      id: "thoughtful-interfaces",
+      tag: "02",
+      title: "Performance & accessibility",
+      description:
+        "Creating responsive, accessible experiences that work reliably across devices.",
+    },
+    {
+      id: "easier-products",
+      tag: "03",
+      title: "Thoughtful engineering",
+      description:
+        "Making informed decisions, solving complex problems, and choosing the right approach.",
+    },
+  ] satisfies AboutFocusPoint[],
 };
 
 // ---- metadata ----

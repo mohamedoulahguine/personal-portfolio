@@ -249,31 +249,23 @@ $label-size: $font-size-12;
 
   // ---- submit ----
   &__actions {
-    @include flex-between;
-    gap: $space-12;
-    padding: var(--field-pad-y) var(--field-pad-x);
+    display: grid;
+    grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
     background-color: var(--background);
   }
 
   &__submit {
-    margin: 0;
+    background-color: var(--primary);
+    color: var(--primary-on);
+
+    @include button-hover {
+      color: var(--primary-on);
+    }
   }
 
   &__clear {
-    margin: 0;
-    padding: $space-10 $space-4;
-    font-family: $font-primary;
-    font-size: $label-size;
-    font-weight: $fw-semibold;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    color: var(--text-tertiary);
-
-    &[data-hovered],
-    &[data-focus-visible],
-    &[data-pressed] {
-      color: var(--text-primary) !important;
-    }
+    background-color: var(--surface-muted);
+    color: var(--text-secondary);
   }
 
   &__clear-icon {

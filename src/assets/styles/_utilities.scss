@@ -49,8 +49,8 @@
 
 // ---- lazy loading ----
 @mixin lazy-loading {
-  content-visibility: auto;
-  contain-intrinsic-block-size: auto 500px;
+  // content-visibility: auto;
+  // contain-intrinsic-block-size: auto 500px;
 }
 
 // ---- section ----
@@ -84,6 +84,7 @@ $border-color: var(--border-strong);
     background-color: transparent;
     column-rule: 0.063rem solid $border-color;
     row-rule: 0.063rem solid $border-color;
+    rule-visibility-items: around;
   }
 }
 
@@ -91,10 +92,26 @@ $border-color: var(--border-strong);
   border-bottom: 0.063rem solid $border-color;
 }
 
+@mixin hairline-border-left {
+  border-left: 0.063rem solid $border-color;
+}
+
+@mixin hairline-border-top {
+  border-top: 0.063rem solid $border-color;
+}
+
 // ---- hairline cell grid ----
 @mixin hairline-cell-grid {
   @include hairline-gap;
   @include hairline-grid-rules;
+
+  > *:focus-visible,
+  > *[data-focus-visible],
+  > *:has(:focus-visible),
+  > *:has([data-focus-visible]) {
+    position: relative;
+    z-index: 1;
+  }
 }
 
 // ---- container ----

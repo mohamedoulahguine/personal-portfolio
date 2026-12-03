@@ -86,6 +86,44 @@ export default function ContactForm() {
     setIsClearSpinning(true);
   };
 
+  // ---- form actions ----
+  const formActions = [
+    {
+      key: "submit",
+      type: "submit" as const,
+      className: styles.contact__submit,
+      label: isSubmitting
+        ? CONTACT_FORM_DATA.sendingLabel
+        : CONTACT_FORM_DATA.submitLabel,
+      icon: <SubmitIcon />,
+      iconPosition: "right" as const,
+      preventFocusOnPress: false,
+      onPress: undefined,
+    },
+    {
+      key: "clear",
+      type: "button" as const,
+      className: styles.contact__clear,
+      label: CONTACT_FORM_DATA.clearLabel,
+      icon: (
+        <span
+          className={[
+            styles["contact__clear-icon"],
+            isClearSpinning ? styles["contact__clear-icon--spin"] : "",
+          ]
+            .filter(Boolean)
+            .join(" ")}
+          onAnimationEnd={() => setIsClearSpinning(false)}
+        >
+          <ClearIcon />
+        </span>
+      ),
+      iconPosition: "left" as const,
+      preventFocusOnPress: true,
+      onPress: handleClear,
+    },
+  ] as const;
+
   const fullNameError = getVisibleFieldError(errors.fullName?.message, {
     isTouched: !!touchedFields.fullName,
     isSubmitted,
@@ -264,44 +302,21 @@ export default function ContactForm() {
       </ContactField>
 
       <div className={styles.contact__actions}>
-        <Button
-          type="submit"
-          variant="primary"
-          size="md"
-          className={styles.contact__submit}
-          icon={<SubmitIcon />}
-          iconPosition="right"
-          label={
-            isSubmitting
-              ? CONTACT_FORM_DATA.sendingLabel
-              : CONTACT_FORM_DATA.submitLabel
-          }
-          isDisabled={isSubmitting}
-        />
-
-        <Button
-          type="button"
-          variant="plain"
-          className={styles.contact__clear}
-          icon={
-            <span
-              className={[
-                styles["contact__clear-icon"],
-                isClearSpinning ? styles["contact__clear-icon--spin"] : "",
-              ]
-                .filter(Boolean)
-                .join(" ")}
-              onAnimationEnd={() => setIsClearSpinning(false)}
-            >
-              <ClearIcon />
-            </span>
-          }
-          iconPosition="left"
-          label={CONTACT_FORM_DATA.clearLabel}
-          isDisabled={isSubmitting}
-          preventFocusOnPress
-          onPress={handleClear}
-        />
+        {formActions.map((action) => (
+          <Button
+            key={action.key}
+            type={action.type}
+            variant="plain"
+            fullWidth
+            className={action.className}
+            icon={action.icon}
+            iconPosition={action.iconPosition}
+            label={action.label}
+            isDisabled={isSubmitting}
+            preventFocusOnPress={action.preventFocusOnPress}
+            onPress={action.onPress}
+          />
+        ))}
       </div>
     </Form>
   );

@@ -77,7 +77,12 @@ function ModalContent({
   description,
   showHeader,
   "aria-label": ariaLabel,
+  "aria-labelledby": ariaLabelledBy,
   className = "",
+  overlayClassName = "",
+  headerClassName = "",
+  bodyClassName = "",
+  closeButtonClassName = "",
   isDismissable = true,
   layoutId,
   onClose,
@@ -88,6 +93,7 @@ function ModalContent({
   const hasHeader = showHeader ?? Boolean(icon || title || description);
   const isExpanding = Boolean(layoutId);
   const contentMotion = isExpanding ? CONTENT_MOTION : {};
+  const labelledBy = ariaLabelledBy ?? (title ? titleId : undefined);
 
   return (
     <MotionModalOverlay
@@ -97,7 +103,9 @@ function ModalContent({
         if (!isOpen) onClose();
       }}
       isDismissable={isDismissable}
-      className={styles.modal__overlay}
+      className={[styles.modal__overlay, overlayClassName]
+        .filter(Boolean)
+        .join(" ")}
       initial={{ opacity: 0 }}
       animate={{
         opacity: 1,
@@ -107,8 +115,9 @@ function ModalContent({
     >
       <RACModal className={styles.modal__shell}>
         <MotionDialog
-          aria-label={!title ? ariaLabel : undefined}
-          aria-labelledby={title ? titleId : undefined}
+          aria-modal={true}
+          aria-label={!labelledBy ? ariaLabel : undefined}
+          aria-labelledby={labelledBy}
           aria-describedby={description ? descriptionId : undefined}
           className={`${styles.modal__dialog} ${styles[`modal__dialog--size-${size}`]} ${className}`}
           layoutId={layoutId}
@@ -117,7 +126,11 @@ function ModalContent({
           {...(isExpanding ? {} : PANEL_MOTION)}
         >
           {hasHeader ? (
-            <header className={styles.modal__header}>
+            <header
+              className={[styles.modal__header, headerClassName]
+                .filter(Boolean)
+                .join(" ")}
+            >
               <div className={styles["modal__header-content"]}>
                 {icon ? (
                   <motion.span
@@ -163,7 +176,9 @@ function ModalContent({
                   onPress={onClose}
                   variant="secondary"
                   size="sm"
+                  autoFocus
                   aria-label="Close"
+                  className={closeButtonClassName}
                   icon={<HiXMark fontSize={25} aria-hidden="true" />}
                 />
               </motion.div>
@@ -171,7 +186,9 @@ function ModalContent({
           ) : null}
 
           <motion.div
-            className={styles.modal__body}
+            className={[styles.modal__body, bodyClassName]
+              .filter(Boolean)
+              .join(" ")}
             {...(hasHeader ? contentMotion : {})}
           >
             {typeof children === "function"

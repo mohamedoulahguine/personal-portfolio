@@ -157,9 +157,7 @@
 
       &--icon {
         flex-shrink: 0;
-        font-size: clamp($font-size-10, 3vw, rem(12));
-        color: var(--primary);
-        filter: drop-shadow(0.5px -0.5px 0 var(--border-strong));
+        font-size: rem(11);
       }
     }
   }

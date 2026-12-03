@@ -1,35 +1,174 @@
 @use "../../assets/styles" as *;
 
+$about-cell-pad: $space-20;
+$about-stat-width: rem(220);
+
 // ---- about ----
 .about {
   @include section;
 
   &__container {
     @include container;
-    padding: clamp($space-10, 2vw, $space-14);
   }
 
-  &__paragraph {
-    font-family: $font-primary;
-    font-size: clamp($font-size-14, 1.7vw, rem(17));
-    font-weight: $fw-regular;
-    line-height: 2;
-    color: var(--text-primary);
-    max-width: 70ch;
-    text-indent: $space-16;
-    position: relative;
-    isolation: isolate;
-    text-wrap: pretty;
+  &__intro {
+    display: grid;
+    grid-template-columns: $about-stat-width minmax(0, 1fr);
+    @include hairline-cell-grid;
 
-    &::before {
-      content: "";
-      position: absolute;
-      top: 2.5px;
-      left: 0;
-      width: clamp(1.5px, 0.5vw, 3px);
-      height: clamp(20px, 3vw, 25px);
-      background-color: var(--primary);
-      z-index: -1;
+    @include down(md) {
+      grid-template-columns: minmax(0, 1fr);
     }
+  }
+
+  &__stat {
+    @include flex-column;
+    gap: $space-12;
+    min-width: 0;
+    padding: $about-cell-pad;
+    background-color: var(--background);
+  }
+
+  &__stat-label {
+    margin: 0;
+    font-family: $font-primary;
+    font-size: $font-size-12;
+    font-weight: $fw-semibold;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--text-tertiary);
+  }
+
+  &__stat-body {
+    @include flex-column;
+    gap: $space-8;
+    min-width: 0;
+
+    @include down(md) {
+      flex-direction: row;
+      align-items: baseline;
+      gap: $space-12;
+    }
+  }
+
+  &__stat-value {
+    margin: 0;
+    font-family: $font-primary;
+    font-size: rem(44);
+    font-weight: $fw-bold;
+    line-height: 1;
+    letter-spacing: -0.04em;
+    color: var(--text-primary);
+    font-variant-numeric: tabular-nums;
+  }
+
+  &__stat-caption {
+    margin: 0;
+    max-width: 16ch;
+    font-family: $font-primary;
+    font-size: $font-size-14;
+    font-weight: $fw-regular;
+    line-height: $line-height-normal;
+    color: var(--text-secondary);
+
+    @include down(md) {
+      max-width: none;
+      flex: 1;
+      min-width: 0;
+    }
+  }
+
+  &__bio {
+    @include flex-center;
+    justify-content: flex-start;
+    margin: 0;
+    min-width: 0;
+    padding: $about-cell-pad;
+    background-color: var(--background);
+    font-family: $font-primary;
+    font-size: rem(17);
+    font-weight: $fw-regular;
+    line-height: 1.85;
+    color: var(--text-primary);
+    text-wrap: pretty;
+  }
+
+  &__focus-label {
+    margin: 0;
+    padding: clamp($space-12, 2vw, $space-14) $about-cell-pad;
+    background-color: var(--background-muted);
+    border-block: 0.063rem solid $border-color;
+    font-family: $font-primary;
+    font-size: $font-size-12;
+    font-weight: $fw-semibold;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--text-tertiary);
+  }
+
+  &__points {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    @include hairline-cell-grid;
+
+    @include down(md) {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  &__point {
+    @include flex-column;
+    gap: $space-12;
+    min-width: 0;
+    padding: $about-cell-pad;
+    background-color: var(--background);
+
+    @include down(md) {
+      flex-direction: row;
+      align-items: flex-start;
+      gap: $space-14;
+    }
+  }
+
+  &__point-tag {
+    @include flex-center;
+    width: fit-content;
+    flex-shrink: 0;
+    padding: $space-4 $space-8;
+    font-family: $font-primary;
+    font-size: $font-size-12;
+    font-weight: $fw-bold;
+    line-height: 1;
+    letter-spacing: 0.04em;
+    font-variant-numeric: tabular-nums;
+    color: var(--primary-on);
+    background-color: var(--primary);
+  }
+
+  &__point-copy {
+    @include flex-column;
+    gap: $space-8;
+    min-width: 0;
+  }
+
+  &__point-title {
+    margin: 0;
+    font-family: $font-primary;
+    font-size: $font-size-16;
+    font-weight: $fw-semibold;
+    line-height: $line-height-tight;
+    color: var(--text-primary);
+  }
+
+  &__point-description {
+    margin: 0;
+    font-family: $font-primary;
+    font-size: $font-size-14;
+    font-weight: $fw-regular;
+    line-height: $line-height-normal;
+    color: var(--text-muted);
   }
 }

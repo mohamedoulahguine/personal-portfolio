@@ -1,0 +1,245 @@
+@use "../../../assets/styles" as *;
+
+$modal-label-font:
+  ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+
+@mixin modal-label {
+  margin: 0;
+  font-family: $modal-label-font;
+  font-size: $font-size-10;
+  font-weight: $fw-semibold;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+@mixin modal-focus {
+  &:focus-visible,
+  &[data-focus-visible] {
+    outline: 2px solid var(--primary);
+    outline-offset: -2px;
+  }
+}
+
+// ---- overlay / dialog / body ----
+.skillModal {
+  &__overlay {
+    @include down(md) {
+      padding: 0;
+      align-items: stretch;
+    }
+  }
+
+  &__dialog {
+    @include down(md) {
+      width: 100% !important;
+      max-width: none !important;
+      height: 100dvh !important;
+      max-height: 100dvh !important;
+      border-inline: 0 !important;
+    }
+  }
+
+  &__body {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    padding: 0 !important;
+    min-height: 0;
+  }
+
+  &__root {
+    @include flex-column;
+    flex: 1 1 auto;
+    min-height: 0;
+    height: 100%;
+    overflow: hidden;
+  }
+
+  // ---- header ----
+  &__header {
+    @include hairline-border-bottom;
+    padding: 0 !important;
+
+    > div:first-child {
+      padding: $space-16;
+    }
+
+    > div:last-child {
+      all: unset;
+      box-sizing: border-box;
+      display: flex;
+      align-self: stretch;
+      @include hairline-border-left;
+      width: rem(72);
+    }
+
+    &__close {
+      @include flex-center;
+      @include modal-focus;
+      width: 100%;
+      border: 0;
+    }
+  }
+
+  &__content {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    scrollbar-color: var(--border-strong) transparent;
+
+    &::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    &::-webkit-scrollbar-track {
+      background: transparent;
+    }
+
+    &::-webkit-scrollbar-thumb {
+      background-color: var(--border-strong);
+    }
+  }
+
+  // ---- info strip ----
+  &__info {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    @include hairline-border-bottom;
+
+    &__cell {
+      @include flex-column;
+      gap: $space-4;
+      min-width: 0;
+      padding: $space-12 $space-24;
+
+      &:not(:first-child) {
+        @include hairline-border-left;
+      }
+
+      @include down(md) {
+        padding-block: $space-10;
+        padding-inline: $space-12;
+      }
+    }
+
+    &__label {
+      @include modal-label;
+
+      @include down(md) {
+        font-size: $font-size-10;
+      }
+    }
+
+    &__value {
+      margin: 0;
+      font-family: $font-primary;
+      font-size: $font-size-14;
+      font-weight: $fw-semibold;
+      color: var(--text-primary);
+      line-height: $line-height-tight;
+
+      @include down(md) {
+        font-size: rem(13);
+      }
+    }
+  }
+
+  // ---- overview ----
+  &__overview {
+    padding: $space-20 $space-24;
+    @include hairline-border-bottom;
+
+    @include down(md) {
+      padding-block: $space-16;
+    }
+
+    &__label {
+      @include modal-label;
+      margin-bottom: $space-12;
+    }
+
+    &__text {
+      margin: 0;
+      max-width: 76ch;
+      font-family: $font-primary;
+      font-size: $font-size-16;
+      font-weight: $fw-regular;
+      line-height: 1.8;
+      color: var(--text-secondary);
+
+      @include down(md) {
+        font-size: rem(15);
+      }
+    }
+  }
+
+  // ---- related projects ----
+  &__related {
+    min-width: 0;
+
+    &__header {
+      @include flex-between;
+      gap: $space-12;
+      align-items: stretch;
+      @include hairline-border-bottom;
+    }
+
+    &__heading {
+      flex: 1;
+      font-family: $font-primary;
+      font-size: $font-size-16;
+      font-weight: $fw-semibold;
+      color: var(--text-primary);
+      line-height: $line-height-tight;
+      padding: $space-16 $space-8;
+    }
+
+    &__project__card {
+      background-color: var(--surface);
+    }
+  }
+
+  // ---- footer ----
+  &__navigation {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    flex-shrink: 0;
+    min-width: 0;
+    width: 100%;
+    overflow: hidden;
+    @include hairline-border-top;
+
+    &__button {
+      @include flex-column;
+      gap: $space-4;
+      align-items: flex-start;
+      text-align: left;
+      white-space: normal;
+
+      &:last-child {
+        text-align: right;
+        align-items: flex-end;
+      }
+    }
+
+    &__label {
+      @include modal-label;
+    }
+
+    &__name {
+      margin: 0;
+      max-width: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      font-family: $font-primary;
+      font-size: $font-size-14;
+      font-weight: $fw-semibold;
+      color: var(--text-primary);
+    }
+  }
+}

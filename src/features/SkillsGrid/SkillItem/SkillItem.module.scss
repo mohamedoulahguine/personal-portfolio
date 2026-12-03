@@ -1,0 +1,63 @@
+@use "../../../assets/styles" as *;
+
+.item {
+  @include flex-center;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  gap: clamp($space-8, 8cqw, $space-16);
+  background-color: var(--background);
+  transition: background-color 0.3s ease;
+
+  @media (hover: hover) {
+    &:hover {
+      background-color: var(--background-inverse);
+      .item__icon {
+        svg {
+          color: var(--text-inverse);
+        }
+      }
+
+      .item__name {
+        color: var(--text-inverse);
+      }
+
+      .item__category {
+        color: var(--text-subtle);
+      }
+    }
+  }
+
+  &__icon {
+    @include flex-center;
+
+    svg {
+      color: var(--text);
+      font-size: clamp(rem(30), 20cqw, rem(36));
+      transition: color 0.3s ease;
+    }
+  }
+
+  &__meta {
+    @include flex-column;
+    align-items: center;
+    gap: $space-4;
+  }
+
+  &__name {
+    font-family: $font-primary;
+    font-size: clamp($font-size-14, 10cqw, $font-size-16);
+    font-weight: $fw-medium;
+    color: var(--text-primary);
+    transition: color 0.3s ease;
+  }
+
+  &__category {
+    font-family: $font-primary;
+    font-size: $font-size-10;
+    font-weight: $fw-regular;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    transition: color 0.3s ease;
+  }
+}

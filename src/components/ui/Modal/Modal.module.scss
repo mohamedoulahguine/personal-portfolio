@@ -103,7 +103,6 @@
     flex: 1 1 auto;
     min-height: 0;
     overflow: auto;
-    padding: clamp($space-10, 1.5vw, $space-16);
 
     .modal__dialog:not(:has(.modal__header)) & {
       padding: 0;

@@ -1,0 +1,59 @@
+@use "../../../assets/styles" as *;
+
+.filter {
+  @include flex-column;
+  @include hairline-border-bottom;
+
+  &__group {
+    display: flex;
+    flex-wrap: wrap;
+    @include hairline-cell-grid;
+    @include hairline-border-bottom;
+  }
+
+  &__button {
+    flex-grow: 1;
+    gap: $space-4;
+    border: 0;
+    text-transform: uppercase;
+    background-color: var(--background);
+    color: var(--text-secondary);
+    font-size: $font-size-12;
+    letter-spacing: 0.08em;
+
+    &--active {
+      background-color: var(--primary);
+      color: #171717;
+      font-weight: $fw-bold;
+
+      .filter__count {
+        color: #171717;
+        font-weight: $fw-bold;
+      }
+    }
+  }
+
+  &__count {
+    color: var(--text);
+    font-weight: $fw-medium;
+  }
+
+  &__status {
+    @include flex-between;
+    gap: $space-8;
+    flex-wrap: wrap;
+    padding: $space-10;
+    background-color: var(--background-muted);
+  }
+
+  &__status-count,
+  &__status-hint {
+    margin: 0;
+    font-family: $font-primary;
+    font-size: $font-size-10;
+    font-weight: $fw-semibold;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-tertiary);
+  }
+}

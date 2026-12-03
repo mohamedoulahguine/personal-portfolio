@@ -20,8 +20,6 @@
   &::before {
     inset: var(--corner-inset);
   }
-
-  @include icon-revealed;
 }
 
 // shell is the parent of the button
@@ -52,19 +50,73 @@
   }
 
   // ---- corner brackets ----
+  --corner-color: currentColor;
+  --corner-size: #{rem(8)};
+  --corner-width: 1px;
+  --corner-inset: #{$space-4};
+  --corner-opacity: 0;
+
+  position: relative;
+
+  &.shell--kind-label,
+  &.shell--kind-both {
+    --corner-opacity: 0.5;
+  }
+
+  &::before {
+    $corner: linear-gradient(var(--corner-color), var(--corner-color));
+
+    content: "";
+    position: absolute;
+    inset: -1px;
+    pointer-events: none;
+    opacity: var(--corner-opacity);
+    background-image:
+      $corner, $corner, $corner, $corner, $corner, $corner, $corner, $corner;
+    background-repeat: no-repeat;
+    background-position:
+      top left,
+      top left,
+      top right,
+      top right,
+      bottom left,
+      bottom left,
+      bottom right,
+      bottom right;
+    background-size:
+      var(--corner-size) var(--corner-width),
+      var(--corner-width) var(--corner-size),
+      var(--corner-size) var(--corner-width),
+      var(--corner-width) var(--corner-size),
+      var(--corner-size) var(--corner-width),
+      var(--corner-width) var(--corner-size),
+      var(--corner-size) var(--corner-width),
+      var(--corner-width) var(--corner-size);
+    transition:
+      inset $duration-base $ease-default,
+      opacity $duration-base $ease-default;
+  }
+
+  @include button-hover {
+    @include corners-active;
+  }
+
+  &[data-focus-visible],
+  &[data-pressed],
+  &[aria-expanded="true"] {
+    @include corners-active;
+  }
+
+  @include reduced-motion {
+    &::before {
+      transition: none;
+    }
+  }
+
+  // ---- non-plain: typography + icon reveal ----
   &:not(.shell--variant-plain) {
-    --corner-color: currentColor;
-    --corner-size: #{rem(8)};
-    --corner-width: 1px;
-    --corner-inset: #{$space-4};
-    --corner-opacity: 0;
-
-    position: relative;
-
     &.shell--kind-label,
     &.shell--kind-both {
-      --corner-opacity: 0.5;
-
       font-weight: $fw-semibold;
       text-transform: uppercase;
       text-box: trim-both cap alphabetic;
@@ -110,48 +162,14 @@
       @include icon-revealed;
     }
 
-    &::before {
-      $corner: linear-gradient(var(--corner-color), var(--corner-color));
-
-      content: "";
-      position: absolute;
-      inset: -1px;
-      pointer-events: none;
-      opacity: var(--corner-opacity);
-      background-image:
-        $corner, $corner, $corner, $corner, $corner, $corner, $corner, $corner;
-      background-repeat: no-repeat;
-      background-position:
-        top left,
-        top left,
-        top right,
-        top right,
-        bottom left,
-        bottom left,
-        bottom right,
-        bottom right;
-      background-size:
-        var(--corner-size) var(--corner-width),
-        var(--corner-width) var(--corner-size),
-        var(--corner-size) var(--corner-width),
-        var(--corner-width) var(--corner-size),
-        var(--corner-size) var(--corner-width),
-        var(--corner-width) var(--corner-size),
-        var(--corner-size) var(--corner-width),
-        var(--corner-width) var(--corner-size);
-      transition:
-        inset $duration-base $ease-default,
-        opacity $duration-base $ease-default;
-    }
-
     @include button-hover {
-      @include corners-active;
+      @include icon-revealed;
     }
 
     &[data-focus-visible],
     &[data-pressed],
     &[aria-expanded="true"] {
-      @include corners-active;
+      @include icon-revealed;
     }
 
     &.shell--variant-ghost:is(.shell--kind-label, .shell--kind-both):is(
@@ -162,7 +180,6 @@
     }
 
     @include reduced-motion {
-      &::before,
       .actions__icon {
         transition: none;
       }
@@ -179,6 +196,42 @@
 
   &--full-width {
     width: 100%;
+
+    // ---- plain + fullWidth: shared action-bar cell (project cards, modal nav) ----
+    &.shell--variant-plain {
+      box-sizing: border-box;
+      min-width: 0;
+      overflow: hidden;
+      justify-content: center;
+      padding: clamp($space-12, 1.8vw, $space-16) clamp($space-12, 2vw, $space-24);
+      color: var(--text-primary);
+      white-space: nowrap;
+
+      &:not(:first-child) {
+        @include hairline-border-left;
+      }
+
+      &.shell--kind-label,
+      &.shell--kind-both {
+        font-size: $font-size-12;
+        font-weight: $fw-bold;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+
+      @include button-hover {
+        color: var(--text-primary);
+      }
+
+      &[data-disabled] {
+        opacity: 0.45;
+      }
+
+      &[data-focus-visible] {
+        outline: 2px solid var(--primary);
+        outline-offset: -2px;
+      }
+    }
   }
 
   // ---- size ----

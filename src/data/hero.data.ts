@@ -1,5 +1,6 @@
 import { FiDownload } from "react-icons/fi";
-import { FaCheckCircle, FaAt, FaMapMarkerAlt } from "react-icons/fa";
+import { FaCheckCircle, FaAt } from "react-icons/fa";
+import { FiMapPin } from "react-icons/fi";
 
 import profilePhotoSrc from "@/assets/images/profilePicture/profilePicture.png";
 
@@ -14,7 +15,7 @@ export const HERO_DATA = {
     location: "Istanbul, Türkiye",
     origin: "Morocco",
     badgeIcon: FaCheckCircle,
-    locationIcon: FaMapMarkerAlt,
+    locationIcon: FiMapPin,
   },
 
   resume: {
