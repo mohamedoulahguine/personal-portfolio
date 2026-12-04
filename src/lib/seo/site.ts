@@ -1,7 +1,9 @@
 export const SITE_URL = "https://mohamedoulahguine.dev";
+export const SITE_DOMAIN = "mohamedoulahguine.dev";
 
 export const SITE_NAME = "Mohamed Oulahguine";
-export const SITE_SHORT_NAME = "oulahguine";
+export const SITE_SHORT_NAME = "Mohamed Oulahguine";
+export const SITE_ALTERNATE_NAMES = [SITE_SHORT_NAME, SITE_DOMAIN] as const;
 export const SITE_DEFAULT_TITLE = "Mohamed Oulahguine • Frontend Developer";
 export const SITE_TITLE_TEMPLATE = "%s | Mohamed Oulahguine";
 

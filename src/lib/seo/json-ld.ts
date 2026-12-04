@@ -10,6 +10,7 @@ import {
 
 import {
   OPEN_GRAPH_IMAGE,
+  SITE_ALTERNATE_NAMES,
   SITE_AUTHOR_NAME,
   SITE_DEFAULT_DESCRIPTION,
   SITE_NAME,
@@ -119,6 +120,7 @@ export function getWebSiteJsonLd() {
     "@type": "WebSite",
     "@id": WEBSITE_ID,
     name: SITE_NAME,
+    alternateName: [...SITE_ALTERNATE_NAMES],
     url: SITE_URL,
     description: SITE_DEFAULT_DESCRIPTION,
     inLanguage: "en-US",
